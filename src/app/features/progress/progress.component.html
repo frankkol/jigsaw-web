@@ -1,0 +1,127 @@
+<main class="progress-page">
+
+  <header class="page-header">
+    <a class="back-link" routerLink="/">
+      <span aria-hidden="true">←</span>
+      Voltar ao início
+    </a>
+
+    <div class="heading">
+      <span class="eyebrow">JIGSAW WEB</span>
+      <h1>Seu progresso</h1>
+      <p>Escolha uma fase e continue seu desafio.</p>
+    </div>
+  </header>
+
+  <section class="overview" aria-label="Progresso geral">
+
+    <div class="overview-info">
+      <div>
+        <span class="overview-label">Progresso geral</span>
+        <strong>{{ completedCount }} de {{ totalPhases }} fases</strong>
+      </div>
+
+      <span class="percentage">{{ progressPercentage }}%</span>
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      [attr.aria-valuenow]="completedCount"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="totalPhases"
+      aria-label="Fases concluídas"
+    >
+      <div
+        class="progress-fill"
+        [style.width.%]="progressPercentage"
+      ></div>
+    </div>
+
+    <p class="overview-description">
+      Cada fase concluída desbloqueia o próximo desafio.
+    </p>
+
+  </section>
+
+  <section class="levels" aria-label="Níveis de dificuldade">
+
+    @for (level of levels; track level.id) {
+
+      <article class="level-card">
+
+        <header class="level-header">
+
+          <div class="level-title">
+            <div class="level-name">
+              <h2>{{ level.name }}</h2>
+
+              <span class="stars" [attr.aria-label]="level.stars + ' estrelas'">
+                @for (star of [].constructor(level.stars); track $index) {
+                  <span aria-hidden="true">★</span>
+                }
+              </span>
+            </div>
+
+            <p>
+              Nível {{ level.id }} · Fases
+              {{ level.startPhase }}–{{ level.startPhase + level.totalPhases - 1 }}
+            </p>
+          </div>
+
+          <span class="level-count">
+            {{ level.totalPhases }} fases
+          </span>
+
+        </header>
+
+        <div class="phase-grid">
+
+          @for (phase of level.phases; track phase.number) {
+
+            @if (phase.status === 'available') {
+
+              <a
+                class="phase-card is-available"
+                [routerLink]="['/game']"
+                [queryParams]="{ phase: phase.number }"
+                [attr.aria-label]="'Jogar fase ' + phase.number"
+              >
+                <span class="phase-number">{{ phase.number }}</span>
+                <span class="phase-icon" aria-hidden="true">▶</span>
+              </a>
+
+            } @else if (phase.status === 'completed') {
+
+              <div
+                class="phase-card is-completed"
+                [attr.aria-label]="'Fase ' + phase.number + ' concluída'"
+              >
+                <span class="phase-number">{{ phase.number }}</span>
+                <span class="phase-icon" aria-hidden="true">✓</span>
+              </div>
+
+            } @else {
+
+              <div
+                class="phase-card is-locked"
+                [attr.aria-label]="'Fase ' + phase.number + ' bloqueada'"
+                aria-disabled="true"
+              >
+                <span class="phase-number">{{ phase.number }}</span>
+                <span class="phase-icon" aria-hidden="true">🔒</span>
+              </div>
+
+            }
+
+          }
+
+        </div>
+
+      </article>
+
+    }
+
+  </section>
+
+</main>

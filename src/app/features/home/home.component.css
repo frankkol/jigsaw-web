@@ -1,0 +1,181 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.home {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem clamp(1.25rem, 6vw, 6rem);
+  background:
+    radial-gradient(ellipse at 50% 40%, #eef1fa 0%, transparent 55%),
+    #f8f9fc;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #26334b;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+
+.brand strong {
+  color: #6177b5;
+}
+
+.brand-icon {
+  color: #6177b5;
+  font-size: 1.8rem;
+}
+
+.version,
+.eyebrow,
+.footer {
+  color: #8a93a5;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.hero {
+  width: min(100%, 460px);
+  margin: auto;
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #6177b5;
+}
+
+h1 {
+  margin: 1.25rem 0 1rem;
+  color: #26334b;
+  font-size: clamp(2.5rem, 7vw, 3.7rem);
+  line-height: 1.12;
+  letter-spacing: -.065em;
+}
+
+h1 span {
+  color: #6177b5;
+}
+
+.description {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #727e91;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.menu {
+  display: grid;
+  gap: .8rem;
+  margin-top: 2.5rem;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid #e4e8f0;
+  border-radius: 14px;
+  background: #fff;
+  color: #34415a;
+  text-align: left;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.menu-button:hover {
+  transform: translateY(-2px);
+  border-color: #b8c4e1;
+  box-shadow: 0 8px 24px #273b6410;
+}
+
+.menu-button.primary {
+  border-color: #6177b5;
+  background: #6177b5;
+  color: #fff;
+}
+
+.button-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #f0f2f9;
+  color: #6177b5;
+  font-size: 1.1rem;
+}
+
+.primary .button-icon {
+  background: #ffffff25;
+  color: #fff;
+}
+
+.menu-button strong,
+.menu-button small {
+  display: block;
+}
+
+.menu-button strong {
+  font-size: .95rem;
+}
+
+.menu-button small {
+  margin-top: .2rem;
+  color: #8993a5;
+  font-size: .75rem;
+}
+
+.primary small {
+  color: #e2e7f4;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 1.3rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  gap: .8rem;
+  padding: 1rem 0;
+}
+
+.separator {
+  color: #c2c8d4;
+}
+
+@media (max-width: 480px) {
+  .home {
+    padding-top: 1.5rem;
+  }
+
+  .version {
+    font-size: .58rem;
+  }
+
+  .hero {
+    padding: 3rem 0;
+  }
+}
